@@ -102,3 +102,5 @@ Steps to run:
 (1) Compile all the C code.  Use "gcc bitmap.c directory.c fd_table.c file.c filesystem.c storage.c main.c -o fstest.out"
 (2) Then, you can run the code as "./fstest.out".  
 (3) By default, you will get the same output as above. 
+
+Note - the fstest.out file is available in the repository alongside the .c and .h files for this project.

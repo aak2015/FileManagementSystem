@@ -95,7 +95,7 @@ Storage represents the buffer and read write operations to and from the buffer. 
 # Running the code:
 The main.c file contains the code which needs to be executed.  A sample output of the code is:
 
-<img width="615" height="238" alt="image" src="https://github.com/user-attachments/assets/f54cc6e4-fa00-49cc-9fad-9453ee8e3c2f" />
+<img width="571" height="302" alt="image" src="https://github.com/user-attachments/assets/74c59561-f0b0-4986-ba69-4349bc7d1c45" />
 
 Steps to run:
 

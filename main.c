@@ -49,7 +49,8 @@ int main(){
 	if(fd >= 0){
 		char buffer[128] = {0};
 		int bytes = read_file(fs, fd, buffer, sizeof(buffer));
-		printf("Read %d bytes from %s", bytes, file1->name);
+		printf("Read %d bytes from %s\n", bytes, file1->name);
+		printf("Message: %s\n", buffer);
 		close_file(fs, fd);
 	}
 

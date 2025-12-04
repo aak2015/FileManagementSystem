@@ -19,6 +19,7 @@ These files represent a directory in the file system.  The responsibility of the
 3. void list_files(Directory *dir) - act as the ls command, listing the contents of the directory.  Directories are listed first, followed by files.
 4. int change_directory(FileSystem *fs, const char *path) - acts as the cd command.  Change the working directory to the specified path.
 5. Directory* resolve_path(FileSystem *fs, const char *path) - given the path, find if it exists.  Return the directory being sought out if it does exist.
+6. void search(Directory *dir, const char *filename, const char *path) - Recursively search for a file within the directory or its subdirectories.  Print out the file path when found.
 
 ### File Descriptor Table:
 The File Descriptor table handles the lower level file open, close, read, and write operations.  It tracks the mode the file is in currently and permits changes accordingly.  The table tracks files which are currently open in the system.  The supported methods are:
@@ -85,6 +86,7 @@ The File System contains the following operations which can be conducted:
 9. void fd_list_files(FileSystem *fs) - list the files in the working directory.
 10. FileSystem* fs_init() - initialize the system variables.
 11. void fs_cleanup(FileSystem *fs) - clean up the system, remove allocated space, etc.
+12. void fs_search(FileSystem *fs, const char *filename) - User calls this to search for a file in a filesystem starting at the root.
 
 ## Storage:
 Storage represents the buffer and read write operations to and from the buffer.  Storage supports the following operations:
@@ -95,7 +97,7 @@ Storage represents the buffer and read write operations to and from the buffer. 
 # Running the code:
 The main.c file contains the code which needs to be executed.  A sample output of the code is:
 
-<img width="571" height="302" alt="image" src="https://github.com/user-attachments/assets/74c59561-f0b0-4986-ba69-4349bc7d1c45" />
+<img width="571" height="333" alt="image" src="https://github.com/user-attachments/assets/1e22ba44-5848-48eb-981b-7c53aebdf8f0" />
 
 Steps to run:
 

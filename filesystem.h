@@ -74,6 +74,8 @@ void fs_get_file_info(FileSystem *fs, const char *path);
 int fs_change_directory(FileSystem *fs, const char *path);
 void fs_list_files(FileSystem *fs);
 
+//Search
+void fs_search(FileSystem *fs, const char *filename);
 
 //Initialize the system on start
 FileSystem* fs_init();

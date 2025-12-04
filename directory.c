@@ -142,3 +142,29 @@ Directory* resolve_path(FileSystem *fs, const char *path){
 	
 	return curr;
 }
+
+void search(Directory *dir, const char *filename, const char *path){
+	for(int i = 0; i < dir->num_files; i++){
+		if(strcmp(dir->files[i]->name, filename) == 0){
+			printf("%s/%s\n", path, dir->files[i]->name);
+			break;
+		}
+	}
+
+	for(int i = 0; i < dir->num_subdirs; i++){
+		int len1 = strlen(dir->subdirs[i]->name);
+		int len2 = strlen(path);
+		char* curr_path = malloc(len1 + len2 + 1);
+		
+		if(!curr_path){
+			printf("Allocation failed in search - directory.c");
+			exit(1);
+		}
+		
+		strcpy(curr_path, path);
+		strcat(curr_path, dir->subdirs[i]->name);
+
+		search(dir->subdirs[i], filename, curr_path);
+	}
+
+}

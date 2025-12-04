@@ -235,3 +235,7 @@ void fs_get_file_info(FileSystem *fs, const char *path){
 	get_file_info(file);
 
 }
+
+void fs_search(FileSystem *fs, const char *filename){
+	search(fs->root, filename, "/");
+}

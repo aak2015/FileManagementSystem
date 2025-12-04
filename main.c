@@ -63,10 +63,13 @@ int main(){
 	printf("Current directory: /\n");
 	list_files(fs->current);
 	
+	//Search for file
+	printf("Searching for file:\n");
+	fs_search(fs, "file1.txt");
 	//Delete the file
 	fs_change_directory(fs, "downloads");
 	fs_delete_file(fs, "file1.txt");
-	printf("Deleted file1.txt");
+	printf("Deleted file1.txt\n");
 	list_files(fs->current);
 	
 	//Cleanup the file system:
